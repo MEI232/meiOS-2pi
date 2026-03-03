@@ -1,0 +1,19 @@
+[Unit]
+Description=MEI232os Raspberry Pi backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/mei232os
+Environment=MEIOS_HOST=127.0.0.1
+Environment=MEIOS_PORT=3000
+Environment=MEIOS_STATIC_ROOT=/opt/mei232os
+Environment=MEIOS_FS_ROOT=/
+ExecStart=/usr/bin/env node /opt/mei232os/pi-runtime/server.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

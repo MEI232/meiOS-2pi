@@ -1,0 +1,103 @@
+<!DOCTYPE>
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <h1 style="text-align: center;">meiOS Search</h1>
+    
+    <p style="text-align: center;">Information:</p>
+    <p style="text-align: center;">If a site loads and it says<br>"{website} refused to connect", it means that the site does not support<br> meiOS</p>
+    
+    <p id="bark" style="text-align: center;"><a href="javascript:howToVideo()" style="text-decoration: none;">➡️ How do I watch a YouTube video?</a></p>
+    <p id="meow" style="text-align: center;"></p>
+    <p id="bark1" style="text-align: center;"><a href="javascript:howToBack()" style="text-decoration: none;">➡️ How do I change my meiOS background</a></p>
+    <p id="meow1" style="text-align: center;"></p>
+    <script>
+
+      function setCookie(cname, cvalue, exdays) {
+  const d = new Date();
+  d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+  let expires = "expires="+d.toUTCString();
+  document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+}
+
+function getCookie(cname) {
+  let name = cname + "=";
+  let ca = document.cookie.split(';');
+  for(let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0) == ' ') {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) == 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
+}
+
+function checkCookie() {
+  let bookmark = getCookie("bookmark");
+  let bookmarkName = getCookie('bookmarkName')
+  if (bookmark != "") {
+    document.getElementById('bookmarks').innerHTML = '<button onclick="parent.proccessSearch(' + bookmark + ')">' + bookmark + '</button>'
+  } else {
+   
+  }
+}
+      
+      function newBookmark(){
+         bookmark = prompt("Please enter the link for the bookmark:", "");
+        bookmarkName = prompt('What is the name of the bookmark')
+    if (bookmark != "" && bookmark != null) {
+      setCookie("bookmark", bookmark, 365);
+      setCookie('bookmarkName', bookmarkName, 365)
+      document.getElementById('bookmarks').innerHTML = '<button onclick="parent.proccessSearch(' + bookmark + ')">' + bookmark + '</button>'
+    }
+      }
+      
+      function howToVideo(){
+        document.getElementById('meow').innerHTML = 'Step 1) In the search bar above, search for the video you would like<br><br>Step 2) Click "videos" in the tabs section<br><br>Step 3) Select the video'
+        document.getElementById('bark').innerHTML = '<a href="javascript:hideHowToVideo()" style="text-decoration: none;">⬇️ How do I watch a YouTube video?</a>'
+      }
+      function hideHowToVideo(){
+        document.getElementById('meow').innerHTML = ''
+        document.getElementById('bark').innerHTML = '<a href="javascript:howToVideo()" style="text-decoration: none;">➡️ How do I watch a YouTube video?</a>'
+      }
+      function howToBack(){
+        document.getElementById('meow1').innerHTML = '<b>Method 1/2 - Non custom backgrounds <button onclick="back3()">Method 2</button></b><br><br>Step 1) Hover over the MEIos Menu<br><img src="webbrowser_assets/meiosmenu.png" height="200" width="250"> <br><br> <button onclick="back1()">Next ➡️</button>'
+        document.getElementById('bark1').innerHTML = '<a href="javascript:hideHowToBack()" style="text-decoration: none;">⬇️ How do I change my meiOS background</a>'
+      }
+      function hideHowToBack(){
+        document.getElementById('meow1').innerHTML = ''
+        document.getElementById('bark1').innerHTML = '<a href="javascript:howToBack()" style="text-decoration: none;">➡️ How do I change my meiOS background</a>'
+      }
+      function back1(){
+        document.getElementById('meow1').innerHTML = 'Step 2) Then click "Settings"<br><img src="webbrowser_assets/meiossettingsmenu.png" height="200" width="250"><br><br> <button onclick="back2()">Next ➡️</button>'
+      }
+      function back2(){
+        document.getElementById('meow1').innerHTML = 'Step 3) Click "Change Background", then select the background you would like to use<br><img src="webbrowser_assets/meiossettings.png" height="200" width="250"><br><br> <button onclick="back3()">Next Method ➡️</button>'
+        
+      }
+      function back3(){
+        document.getElementById('meow1').innerHTML = '<b>Method 2/2 - Custom Background</b><br><br>Step 1) Go to meiOS browser, then search for the picture you want<br><img src="webbrowser_assets/searchpic.png" height="200" width="250"> <br><br> <button onclick="back4()">Next ➡️</button>'
+      }
+      function back4(){
+        document.getElementById('meow1').innerHTML = 'Step 2)Click on the images tab<br><img src="webbrowser_assets/meioscat.png" height="200" width="250"> <br><br> <button onclick="back5()">Next ➡️</button>'
+      }
+      function back5(){
+        document.getElementById('meow1').innerHTML = 'Step 3)Then right click on the image you want, and then click on "copy image address"<br><img src="webbrowser_assets/meioscut.png" height="200" width="250"> <br><br> <button onclick="back6()">Next ➡️</button>'
+      }
+      function back6(){
+        document.getElementById('meow1').innerHTML = 'Step 4) Go to system preferences<br><img src="webbrowser_assets/meiossettingsmenu.png" height="200" width="250"> <br><br> <button onclick="back7()">Next ➡️</button>'
+      }
+      function back7(){
+        document.getElementById('meow1').innerHTML = 'Step 5)Then click on "Upload Your Own"<br><img src="webbrowser_assets/meioscustom1.png" height="200" width="250"> <br><br> <button onclick="back8()">Next ➡️</button>'
+      }
+      function back8(){
+        document.getElementById('meow1').innerHTML = 'Step 6)Then click on your keyboard: Mac: ⌘+v Any other: ctrl+v<br><img src="webbrowser_assets/meioscustom2.png" height="200" width="250"> <br><br> <button onclick="hideHowToBack()">Finish</button>'
+      }
+    </script>
+  </body>
+</html>

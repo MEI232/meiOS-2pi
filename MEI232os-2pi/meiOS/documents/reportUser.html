@@ -1,0 +1,59 @@
+<form onsubmit="javascript:check()">
+<input type="text" id=reportuser placeholder="Enter the offenders username"></input>
+<input type="text" id=reportreason placeholder="Enter the reason"></input>
+</form>
+<script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.28.2.min.js"></script>
+<script>
+  function check(){
+  var user = document.getElementById('reportuser').value
+  var reason = document.getElementById('reportreason').value
+  var report = `[New report] From user: ${username} | Offender:  ${user} | Reason:  ${reason} [New report] `
+  }
+</script>
+
+<script>
+   (function() {
+  pubnub = new PubNub({
+        publishKey : "pub-c-ab7358f7-072a-4f14-97bd-8c075b1bbf28",
+        subscribeKey : "sub-c-ce3b2091-43d7-422a-9806-813a047e5705",
+        uuid: "report"
+    })
+  
+
+        /*var pubnub = new PubNub({
+            publishKey: 'pub-c-8c70ac27-2419-40ab-ac41-57217ae6ba7f',
+            subscribeKey: 'sub-c-44014dcd-8012-49ec-a32e-5e62b526bce2'
+            u
+        });*/
+        function $(id) {
+            return document.getElementById(id);
+        }
+        var box = $('box'),
+            input = $('input'),
+            channel = '10chat-demo';
+        pubnub.addListener({
+            message: function(obj) {
+              
+                box.innerHTML = ('' + obj.message) + '<br>' + box.innerHTML
+              
+            }
+        });
+        pubnub.subscribe({
+            channels: [channel]
+        });
+        input.addEventListener('keyup', function(e) {
+            if ((e.keyCode || e.charCode) === 13) {
+              var theCoolValue = document.getElementById('input').value
+
+              document.getElementById('input').value = user + ': ' + theCoolValue;
+
+                pubnub.publish({
+                    channel: channel,
+                    message: report,
+                    x: (input.value = '')
+                });
+              
+            }
+        });
+    })();
+</script>

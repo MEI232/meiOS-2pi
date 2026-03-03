@@ -1,0 +1,83 @@
+<link href="meiOS/documents/presstyle.css" rel="stylesheet" type="text/css" />
+<h1 id="title" style="text-align: center; color: white"><i>MEI232 OS 2</i> presentation starting in:</h1>
+<h2 style="text-align: center; color: white" id="demo"></h2>
+<h2 style="text-align: center; color: white">Sit Down Plz</h2>
+<script>
+// Set the date we're counting down to
+var countDownDate = new Date("July 7, 2022 19:40:00").getTime();
+
+// Update the count down every 1 second
+var x = setInterval(function() {
+
+  // Get today's date and time
+  var now = new Date().getTime();
+
+  // Find the distance between now and the count down date
+  var distance = countDownDate - now;
+
+  // Time calculations for days, hours, minutes and seconds
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  // Display the result in the element with id="demo"
+  document.getElementById("demo").innerHTML = days + "d " + hours + "h "
+  + minutes + "m " + seconds + "s ";
+
+  // If the count down is finished, write some text
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("demo").innerHTML = "Time to START";
+  }
+}, 1000);
+  document.addEventListener('keydown', logKey);
+
+function logKey(e) {
+  console.log(e.code)
+  if(e.code == 'Space'){
+    clearInterval(x)
+    startPresentation()
+  }else if(e.code == 'Digit1'){
+    fifth()
+  }
+}
+  function startPresentation() {
+    var id = document.getElementById('title')
+    document.getElementById("demo").innerHTML = "";
+    document.getElementById('title').innerHTML = 'Welcome to MEI232os 2'
+    setTimeout(second, 2000)
+  }
+  function second(){
+    document.getElementById('title').innerHTML = 'MEI232os has gone through many changes'
+    setTimeout(third, 2000)
+  }
+  function third(){
+    document.getElementById('title').innerHTML = 'Version 1.5pre4'
+    setTimeout(fourth, 2000)
+  }
+  function fourth(){
+    document.getElementById('title').innerHTML = '<code> ➡Continue⬅ '
+    setInterval(fourth2, 500)
+  }
+  out = false
+  function fourth2(){
+    if(out == true){
+      document.getElementById('title').innerHTML = ' <code>➡Continue⬅ '
+      out = false
+    }else{
+      out = true
+      document.getElementById('title').innerHTML = '<code> ➡ Continue ⬅ '
+    }
+  }
+  function fifth(){
+    window.open('index.html')
+  }
+
+
+
+  /*WHEN TIMER IS DONE:
+type: startPresentation()
+then when it says "continue" type: fifth()
+  */
+</script>

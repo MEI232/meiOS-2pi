@@ -1,0 +1,5 @@
+Open index.html to open meiOS
+
+If you bookmark meiOS and you reboot your computer, your computer may be unable to find the meiOS files, so open it the same way you did the first time
+
+(C) 2022 MeiTheCat studios

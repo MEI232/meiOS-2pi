@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <script>
+      (function() {
+  pubnub = new PubNub({
+        publishKey : "pub-c-e2bc22b9-fff4-4081-b085-7ba01c0649f5",
+        subscribeKey : "sub-c-b900a6ad-2fbc-4507-a689-5ee9182070d6",
+        uuid: "MeiTheCat"
+    })
+  
+
+        /*var pubnub = new PubNub({
+            publishKey: 'pub-c-8c70ac27-2419-40ab-ac41-57217ae6ba7f',
+            subscribeKey: 'sub-c-44014dcd-8012-49ec-a32e-5e62b526bce2'
+            u
+        });*/
+        function $(id) {
+            return document.getElementById(id);
+        }
+        var box = $('box'),
+            input = $('input'),
+            channel = '10chat-demo';
+        pubnub.addListener({
+            message: function(obj) {
+              
+                box.innerHTML = ('' + obj.message) + '<br>' + box.innerHTML
+              
+            }
+        });
+        pubnub.subscribe({
+            channels: [channel]
+        });
+        input.addEventListener('keyup', function(e) {
+            if ((e.keyCode || e.charCode) === 13) {
+              var theCoolValue = document.getElementById('input').value
+              
+                pubnub.publish({
+                    channel: channel,
+                    message: input.value,
+                    x: (input.value = '')
+                });
+              
+            }
+        });
+    })();
+    </script>
+  </body>
+</html>

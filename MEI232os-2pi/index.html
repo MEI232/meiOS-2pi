@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!--
+  <div id="top-bar" class="menu-bar">
+  <div class="left">
+    <p style="height: 20; width: 20"></p>
+    <span class="apple-logo"><a onclick="myFunction()" class="dropbtn" style="">🐱 </a></span>
+    <span class="menus active"><a  style="text-decoration: none;" href="javascript:open('search')">Find</a></span>
+    <span class="menus"><a href="javascript:open('files')" style="text-decoration: none;">Files</a></span>
+    <span class="menus">Edit</span>
+    <span class="menus">View</span>
+    <span class="menus">Go</span>
+    <span class="menus"><a href="javascript:closeAll()" style="text-decoration: none;">Close All Windows</a></span>
+    <span class="menus">Help</span>
+    <span class="menus" id="lolbeansAdHeight"></span>
+    
+  </div>
+    <div style='float:right; color: white;' id="thetxt2"></div>
+  </div>
+  -->
+  <div id="allHtml">
+    <div id="top-bar" class="menu-bar">
+  <div class="left">
+    <p style="height: 20; width: 20"></p>
+    <span><a onclick="myFunction()" class="dropbtn" style="">🐱 </a></span>
+    <span id="main"><div class="dropdown"><button id="appTitle" class="dropbtn"><b>Desktop</b></button><div id="appTitleDrop" class="dropdown-content"><a href="javascript:open('sysInfo')">About OS</a><a href="javascript:startUp2(true)">Lock</a><a href="javascript:shutdown()">Shutdown</a><a href="javascript:restartSystem()">Restart</a><hr><a href="javascript:open('settings')">System Preferences</a></div></div></span>
+    <span ><div class="dropdown"><button class="dropbtn">OS</button><div  class="dropdown-content"><a href="javascript:createFile()">New File</a><a href="javascript:open('search')">Find...</a><a href="javascript:closeAll()">Close All Apps</a><p  id="chromeQuit"></p><p id="lolbeansQuit"></p></div></div></span>
+    <span ><div class="dropdown"><button class="dropbtn">Quick Settings</button><div  class="dropdown-content"><p id="lolbeansAdHeight"></p><a href="javascript:document.documentElement.requestFullscreen()">Fullscreen</a></div></div></span>
+    <span><div class="dropdown"><button class="dropbtn">Quick Go</button><div  class="dropdown-content"><a href="javascript:open('files')">Files</a><a href="javascript:open('chrome')">Bing Search</a><a href="javascript:changeDirectory('meiOS')">System Files</a></div></div></span>
+<span><div class="dropdown"><button class="dropbtn">meiOS Help</button><div class="dropdown-content"><a href="javascript:showHelp(1)">Create a file</a><hr><a href="javascript:showHelp(2)">How to edit system files</a><a href="javascript:showHelp(3)">Whats new</a></div></div></span>
+    <span id="news"></span>
+  </div>
+      
+    <div style='float:right; color: white;' id="thetxt2"></div>
+  </div>
+  
+  <h1 id="meioslogo" style="color: white; text-align: center;"></h1>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>MEI232os 2</title>
+  <link href="meiOS/documents/style.css" rel="stylesheet" type="text/css" />
+  <link href="meiOS/java/server/mcode/main.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+  <div class="dropdown">
+  <div id="myDropdown" class="dropdown-content">
+    <a href="javascript:open('settings')">System Preferences</a>
+    <a href="javascript:open('sysInfo')">About My MEIos</a>
+  </div>
+</div>
+  <div id="contextMenu" class="context-menu" 
+        style="display:none">
+        <ul>
+            <li><a href="javascript:changeBackground(); open('settings');">Change Background Image</a></li>
+            <li><a href="javascript:open('settings')">Settings</a></li>
+            
+        </ul>
+    </div>
+  <div id="systemInformation">
+    <div id="systemInformationheader"><a style="float: left; text-decoration: none;" href="javascript:close('sysInfo')"> 🔴 </a><a style="float: left">⚪⚪</a>System Information</div>
+    <p id="sysInfo0"><button onclick="showVersion()">General</button><button onclick="showCredits()">Credit</button><button onclick="showSupport()">Support/Feedback</button></p>
+    <p id="sysInfo1">MEI232os-2 version: 1.7</p>
+    <p id="sysInfo2"></p>
+  </div>
+  <div id="mcodeApp">
+    <div id="mcodeAppheader"><p id="mcodetitle"></p></div>
+    <p id="mcodeText"></p>
+  </div>
+  <div id="setupApp">
+    <div id="setupAppheader">System</div>
+    <p id="setup1">Hello, Welcome to meiOS 2 version 1.8 <br><code>Regular Edition</code>!</p>
+    <p id="setup2">You can drag this window (and all others) by the blue bar<br><button onclick="setupNarration.play(); setTimeout(startSetupFR, 6000); document.getElementById('setup2').innerHTML = 'You can drag this window (and all others) by the blue bar<br>'">Start -></button></p>
+    <p style="font-size: 10px; color: grey; float: right;">MeiTheCatⒸ Studios</p>
+  </div>
+  <div id="lolbeans">
+    <div id="lolbeansheader"><a style="float: left; text-decoration: none;" href="javascript:close('lolbeans')"> 🔴 </a><a href="javascript:min('lolbeans')" style="text-decoration: none; float: left">🟡</a><a style="float: left; text-decoration: none;" href="javascript:fullscreen('lolbeans')">🟢  </a>Lolbeans.io  </div>
+    <p id="lolbeansthingy"><!--<iframe id="lolbeansthingy1" src="https://lolbeans.io" width="500" height="500"></iframe>--></p>
+  </div>
+  <div id="notification">
+    <div id="notificationheader">Notification</div>
+    <p id="notifText"></p>
+  </div>
+  <!--<div id="news">
+    <div id="newsheader">meiOS news <a style="float: left; text-decoration: none;" href="javascript:close('news')"> 🔴 </a></div>
+    
+    <p id="newss"><iframe src="https://mei232os-2news.w3spaces.com/index.html" width='500px' height="500px"></iframe></p>
+  </div>-->
+  <div id="appStore" >
+<div id="appStoreheader"> <a style="float: left; text-decoration: none;" href="javascript:close('store')"> 🔴 </a> System Terminal </div>
+    
+    <!--<button onclick="download('/calculator.js')">Calculator</button>-->
+    <div class="console">
+  <div class="console-history"></div>
+  <input class="console-input" type="text" autofocus spellcheck="false" placeholder="MeiTheCatⒸ Studios">
+</div>
+  </div>
+<div id="chrome">
+  <div id="chromeheader"><a style="float: left; text-decoration: none;" href="javascript:close('chrome')"> 🔴 </a>‎‎‎‎‎‎‎<a style="float: left; text-decoration: none;" href="javascript:min('chrome')"> 🟡 </a><a title="Minimize" id="fullscreenbuttonchrome" href="javascript:fullscreen('chrome')" style="float: left; text-decoration: none;">🟢</a>Mei Browser </div>
+  <form onsubmit="proccessChrome();return false"><input type="text" placeholder="Search The Web!" id="chromeSearch"></input></form>
+  <p id="chrome1"><iframe id="chrome2" src="meiOS/documents/webbrowserhome.html" height="800" width="1000"></iframe></p>
+</div>
+  <!-- https://www.google.com/search?igu=1-->
+  
+  <div id="settings">
+    <div id="settingsheader"><a href="javascript:close('settings')" style="float: left; text-decoration: none;">🔴</a> System Preferences  </div><div id="menu" style="float: left;">
+      <p id="generalS"><button onclick="settings('general')">General</button></p>
+      <p id=chatS><button onclick="settings('chat')">Chat</button></p>
+      <p id="legalS"><button onclick="settings('legal')">Legal</button></p>
+      <p id="passwordS"><button onclick="settings('pin')">Password</button></p>
+    </div>
+   
+    
+    <p style="float: right;" id="background"></p>
+    <p id="chatDisclaimer" style="font-size: 10px; color: red;"></p>
+    
+  </div>
+<div id="search">
+  <div id="searchheader">MEI232os Menu</div>
+  <form action="javascript:proccessSearch()"><input type="text" id="searchForm" placeholder="Search Your Computer"></input></form>
+  <p style="font-size: 10px; color: grey; float: right;">MeiTheCatⒸ Studios</p>
+</div>
+  <div id="textViewer">
+    <div id="textViewerheader"><a href="javascript:close('txtViewer')" style="float: left; text-decoration: none;">🔴</a>File Viewer</div>
+    <h4 id="theTextTitle">Title will render here</h4>
+    <P id="theText">Content will render here</P>
+    <p style="font-size: 10px; color: grey; float: right;">MeiTheCatⒸ Studios</p>
+  </div>
+  <div id="files">
+    <div id="filesheader"><a style="float: left; text-decoration: none;" href="javascript:close('files')"> 🔴 </a>Files </div>
+    <button  onclick="showScript()">Config</button>
+    
+    <button onclick="changeDirectory('system');">meiOS</button><br>
+    <h4 id="files1"></h4>
+    <p id="files2"></p>
+    <hr>
+    <h4>Your files:</h4>
+    <p id="file1"></p>
+    <p id="file2"></p>
+    <p id="file3"></p>
+    <p id="file4"></p>
+    <p id="file5"></p>
+    
+    
+    <p style="font-size: 10px; color: grey; float: right;">MeiTheCatⒸ Studios</p>
+  </div>
+  <!--<div id="server">
+    <div id="serverheader"><a style="float: left; text-decoration: none;" href="javascript:close('server')">🔴</a>Server</div>
+    <iframe src="/newserver.html" width=1000 height=800 />
+  </div>-->
+  <div id="docs">
+  <!-- Include a header DIV with the same name as the draggable DIV, followed by "header" -->
+  <div id="docsheader"><a style="float: left; text-decoration: none;" href="javascript:close('docs'); chatOpen = false">🔴</a>meiOS Public Chat (updated) </div>
+    <div class="chat">
+  Enter your chat message below, and then click enter
+<p id="premiumStatus"><i style="color: cyan;">Upgrade to premium! Click <a href="javascript:premiumMember()">here</a> to upgrade your account!</i></p>
+
+Messages:
+<div class="chatOutput" style="float: left" id=box></div>
+      <div><p id="inputChat"><input type="text" id=input placeholder="Enter your message here" /></p></div>
+    </div>
+</div>
+  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+  
+  
+  <div id="dock-container" style="display: block;">
+ <div id="dock" >
+   <ul>
+   <li>
+       <span>meiOS browser</span>
+       <p id="chromium"><a  href="javascript:open('chrome')"><img src="https://cdn-icons-png.flaticon.com/512/220/220218.png"></img></a></p>
+     </li>
+      <li>
+        <span>Chat</span>
+        <a href="javascript:open('docs'); chatOpen = true;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Google_Chat_icon_%282020%29.svg/982px-Google_Chat_icon_%282020%29.svg.png"></img></a>
+      </li>
+      <li>
+        <span>Files</span>
+        <a href="javascript:open('files')"><img src="https://eshop.macsales.com/blog/wp-content/uploads/2017/07/Folder-icon-284x284-1-284x284.png"></img></a>
+      </li>
+      <li>
+        <span>Settings</span>
+        <a href="javascript:open('settings')"><img src="https://www.asapofanderson.org/wp-content/uploads/white-gear-icon.png"></img></a>
+      </li>
+     <li>
+       <span>Terminal</span>
+       <a href="javascript:open('store')"><img src="https://cdn2.iconfinder.com/data/icons/user-interface-204/76/icon-61-512.png"></img></a>
+     </li>
+     <li>
+       <span>lolbean</span>
+       <a href="javascript:open('lolbeans')"><img src="https://opimg.s3.amazonaws.com/074397069f.jpg"></a>
+     </li>
+     <li>
+       <span id="mcodeIcon"></span>
+       <a href="javascript:openM()" id="mcodeIconLink"></a>
+     </li>
+   </ul>
+ </div>
+</div>
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.28.2.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!--<script>
+      // generate a random username
+var randomName = function() {
+  
+  var animals = ['pigeon', 'seagull', 'bat', 'owl', 'sparrows', 'robin', 'bluebird', 'cardinal', 'hawk', 'fish', 'shrimp', 'frog', 'whale', 'shark', 'eel', 'seal', 'lobster', 'octopus', 'mole', 'shrew', 'rabbit', 'chipmunk', 'armadillo', 'dog', 'cat', 'lynx', 'mouse', 'lion', 'moose', 'horse', 'deer', 'raccoon', 'zebra', 'goat', 'cow', 'pig', 'tiger', 'wolf', 'pony', 'antelope', 'buffalo', 'camel', 'donkey', 'elk', 'fox', 'monkey', 'gazelle', 'impala', 'jaguar', 'leopard', 'lemur', 'yak', 'elephant', 'giraffe', 'hippopotamus', 'rhinoceros', 'grizzlybear']
+
+  var colors = ['silver', 'gray', 'black', 'red', 'maroon', 'olive', 'lime', 'green', 'teal', 'blue', 'navy', 'fuchsia', 'purple'];
+
+  return colors[Math.floor(Math.random() * colors.length)] + '_' + animals[Math.floor(Math.random() * animals.length)];
+  
+}
+
+var me = randomName();
+      pubnub = new PubNub({
+        publishKey : "pub-c-e2bc22b9-fff4-4081-b085-7ba01c0649f5",
+        subscribeKey : "sub-c-b900a6ad-2fbc-4507-a689-5ee9182070d6",
+        uuid: me
+    })
+$('#whoami').text(me);
+
+var $input = $('#chat-input');
+var $output = $('#chat-output');
+
+
+var channel = '10chat-demo';
+
+$('#chat').submit(function() {
+    
+  pubnub.publish({
+    channel: channel,
+    message: {
+      text: $input.val(),
+      username: me
+    }
+  });
+  
+  $input.val('');
+  
+  return false;
+  
+});
+
+
+pubnub.subscribe({
+  channel: channel,
+  message: function(data) {
+    
+    var $line = $('<li class="list-group-item"><strong>' + data.username + ':</strong> </span>');
+    var $message = $('<span class="text" />').text(data.text).html();
+    
+    if(data.username == me) {
+      $line.addClass('me');  
+    }
+    
+    $line.append($message);
+    $output.append($line);
+    
+    $output.scrollTop($output[0].scrollHeight);
+
+  }
+});
+
+
+    </script>-->
+    <script> 
+       var warning = 0
+var userMuted = false;
+
+(function() {
+  pubnub = new PubNub({
+        publishKey : "pub-c-e2bc22b9-fff4-4081-b085-7ba01c0649f5",
+        subscribeKey : "sub-c-b900a6ad-2fbc-4507-a689-5ee9182070d6",
+        uuid: "MeiTheCat"
+    })
+  
+
+        /*var pubnub = new PubNub({
+            publishKey: 'pub-c-8c70ac27-2419-40ab-ac41-57217ae6ba7f',
+            subscribeKey: 'sub-c-44014dcd-8012-49ec-a32e-5e62b526bce2'
+            u
+        });*/
+        function $(id) {
+            return document.getElementById(id);
+        }
+        var box = $('box'),
+            input = $('input'),
+            channel = '10chat-demo';
+        pubnub.addListener({
+            message: function(obj) {
+              if(chatFilter == 'true'){
+                box.innerHTML = ('' + obj.message).replace(/fuck/gi, '****').replace(/shit/gi, '****').replace(/bitch/gi, '*****').replace(/daddy/gi, '*****').replace(/gay/gi, '***').replace(/cum/gi, '***').replace(/harder/gi, '******').replace(/nigg/gi, '****').replace(/nig/gi, '***').replace(/damn/gi, '****').replace(/dick/gi, '****').replace(/cunt/gi, '****').replace(/pussy/gi, '*****').replace(/bastard/gi, '*******').replace(/drug/gi, '****').replace(/weed/gi, '****').replace(/cocaine/gi, '*******').replace(/crack/gi, '*****').replace(/gambling/gi, '********').replace(/porn/gi, '****').replace(/fetish/gi, '******').replace(/nigger/gi, '******').replace(/casino/gi, '******').replace(/dealer/gi, '******').replace(/child/gi, '*****').replace(/poppers/gi, '*******').replace(/sniff/gi, '*****').replace(/frick/gi, '*****').replace(/sh it/gi, '** **').replace(/fu ck/gi, '** **').replace(/f uck/gi, '* ***').replace(/fuc k/gi, '*** *').replace(/fuc/gi, '***').replace(/dru g/gi, '*** *').replace(/minor/gi, '*****').replace(/meet/gi, '****') + '<br>' + box.innerHTML
+                
+              }else{
+                box.innerHTML = ('' + obj.message).replace(/drug/gi, '****').replace(/weed/gi, '****').replace(/cocaine/gi, '*******').replace(/crack/gi, '*****').replace(/gambling/gi, '********').replace(/casino/gi, '******').replace(/dealer/gi, '******').replace(/child/gi, '*****').replace(/poppers/gi, '*******').replace(/sniff/gi, '*****') + '<br>' + box.innerHTML
+              }
+            }
+        });
+        pubnub.subscribe({
+            channels: [channel]
+        });
+          function bannedWord(){
+            if(chatFilter == 'false'){
+              return false;
+            }else{
+            var meow12345 = document.getElementById('input').value
+            var meow126 = meow12345.replace(/fuck/gi, '****').replace(/shit/gi, '****').replace(/bitch/gi, '*****').replace(/daddy/gi, '*****').replace(/gay/gi, '***').replace(/cum/gi, '***').replace(/harder/gi, '******').replace(/nigg/gi, '****').replace(/nig/gi, '***').replace(/damn/gi, '****').replace(/dick/gi, '****').replace(/cunt/gi, '****').replace(/pussy/gi, '*****').replace(/bastard/gi, '*******').replace(/drug/gi, '****').replace(/weed/gi, '****').replace(/cocaine/gi, '*******').replace(/crack/gi, '*****').replace(/gambling/gi, '********').replace(/porn/gi, '****').replace(/fetish/gi, '******').replace(/nigger/gi, '******').replace(/casino/gi, '******').replace(/dealer/gi, '******').replace(/child/gi, '*****').replace(/poppers/gi, '*******').replace(/sniff/gi, '*****').replace(/frick/gi, '*****').replace(/sh it/gi, '** **').replace(/fu ck/gi, '** **').replace(/f uck/gi, '* ***').replace(/fuc k/gi, '*** *').replace(/fuc/gi, '***').replace(/dru g/gi, '*** *').replace(/<img/gi, '').replace(/meet/gi, '****').replace(/me et/gi, '** **').replace(/m e e t/gi, '* * * *').replace(/m eet/gi, '* ***').replace(/mee t/gi, '*** *').replace(/mee/gi, '***')
+            if(meow126.includes('**')){
+              return true;
+            }
+            }
+          }
+        input.addEventListener('keyup', function(e) {
+            if ((e.keyCode || e.charCode) === 13) {
+              var theCoolValue = document.getElementById('input').value
+              if(userMuted == true){
+                document.getElementById('input').value = 'You are muted "' + username + '"' 
+                alert('You have been muted and can only read messages. You have been revoked the permission of "writing"')
+              }else if(theCoolValue.includes('$sudo')){
+               var meowcat15 = theCoolValue.replace('$sudo ', '')
+                if(meowcat15.includes('hack')){
+                  var meowcat156 = meowcat15.replace('hack')
+                  document.getElementById('input').innerHTML = 'Hacked ' + meowcat156 + '. Info: uses meiOS'
+                }
+              }else if(theCoolValue.includes('!sudo')){
+                if(username == 'MEI232'){
+                  if(password == '0325'){
+                var theUser = prompt('User to sudo.')
+                var theText = prompt('Thing you want them to say')
+                    var theRank = prompt('What is the users rank?')
+                if(theRank == 'Default'){
+                  document.getElementById('input').value = '[Default] ' + theUser + ' > ' + theText
+                }else if(theRank == 'Mod'){
+                  document.getElementById('input').value = '<code><b style="color: blue;">[<b>Moderater</b>]</b> ' + theUser + ' ></code> ' + theText + '<br><i style="color: grey; font-size: 10px;">This is an official meiOS admin account</i>'
+                }else if(theRank == 'Dev'){
+                  document.getElementById('input').value = '<code><b style="color: blue;">[<b>Dev</b>]</b> ' + theUser + ' ></code> ' + theText + '<br><i style="color: grey; font-size: 10px;">This is an official meiOS staff account</i>'
+                }
+                  }else{
+                    document.getElementById('input').value = '<strong style="color: red;">Insufficient Permission "' + username + '"</strong>'
+                  }
+                }
+              }else if(theCoolValue.includes('!mute')){
+                if(username == 'MEI232'){
+                var theCoolerValue = theCoolValue.replace(/!mute/, '')
+               
+                document.getElementById('input').value = '<script src="muteUser(' + theCoolerValue + ')" />'
+                }else if(username == 'Spoot'){
+                  var theCoolerValue = theCoolValue.replace(/!mute/, '')
+                document.getElementById('input').value = '<script src="muteUser(' + theCoolerValue + ')" />'
+                }
+              }else if(theCoolValue.includes('!sysSay')){
+                if(username == 'MEI232'){
+                  
+                  var theCoolValue = document.getElementById('input').value
+                  
+                
+                  
+                  document.getElementById('input').value = '<code><b style="color: red;">[<b> ⚠ SYSTEM ALERT ⚠ </b>]  </code> ' + theCoolValue.replace(/!sysSay/, '') + ' <code>[<b> ⚠ SYSTEM ALERT ⚠ </b>]</code><br></b><i style="color: grey; font-size: 10px;">The contents of this message are important. Do not impersonate</i>'
+                }else if(username == 'Spoot'){
+                  var theCoolValue = document.getElementById('input').value
+                  
+               document.getElementById('input').value = '<code><b style="color: red;">[<b> ⚠ SYSTEM ALERT ⚠ </b>]  </code> ' + theCoolValue.replace(/!sysSay/, '') + ' <code>[<b> ⚠ SYSTEM ALERT ⚠ </b>]</code><br></b><i style="color: grey; font-size: 10px;">The contents of this message are important. Do not impersonate</i>'
+                }else{
+                  document.getElementById('input').value = '<strong style="color: red;">Insufficient Permission "' + username + '"</strong>'
+                }
+                
+              }else if(username == 'MEI232'){
+                if(password == '0325'){
+                var theCoolValue = document.getElementById('input').value
+                document.getElementById('input').value = pfpImage +  ' <img src="meiOS/assets/admin.png" title="Official meiOS admin" height="10px" width="10px" /> <code><b title="MEI232 (Thomas) meiOS owner" style="color: red;">[Owner]</b> Thomas (MEI232)  </code><br> ' + theCoolValue + '<br><br>'
+                  
+                }
+              }else if(username == 'snakekitty'){
+                
+                var theCoolValue = document.getElementById('input').value
+                document.getElementById('input').value = pfpImage + ' <code><b title="snakekitty - meiOS background designer" style="color: blue;">[<b>Dev</b>]</b>' + username + ' </code><br> ' + theCoolValue + '<br><br>'
+              }else if(username == 'Spoot'){
+                var theCoolValue = document.getElementById('input').value
+                document.getElementById('input').value = pfpImage + ' <code><b title="Spoot - meiOS moderator" style="color: blue;">[<b>Moderater</b>]</b> ' + username + ' </code> <br>' + theCoolValue +  '<br><br>'
+              }else if(username == 'Admin'){
+                var theCoolValue = document.getElementById('input').value
+                document.getElementById('input').value = '<code><b style="color: red;">[<b> ⚠ SYSTEM ALERT ⚠ </b>]  </code> ' + theCoolValue + ' <code>[<b> ⚠ SYSTEM ALERT ⚠ </b>]</code><br></b><i style="color: grey; font-size: 10px;">The contents of this message are important. Do not impersonate</i>'
+              }else if(username == 'Dad'){
+                var theCoolValue = document.getElementById('input').value
+                document.getElementById('input').value = pfpImage + ' <code><b  title="Dad - meiOS supreme leader" style="color: blue;">[<b>Supreme Leader</b>]</b> ' + username + ' </code> <br>' + theCoolValue + '<br><br>'
+              }else if(username == 'meidacat'){
+                if(theCoolValue.includes('&meow')){
+                  document.getElementById('input').value = '🐱🐱🐱🐱'
+                }else if(theCoolValue.includes('&snake')){
+                  document.getElementById('input').value = '🐍🐍🐍🐍'
+                }else{
+                document.getElementById('input').value = pfpImage + ' <code style="color: cyan;">[Premium]</code> <b>' + username + ' </b> <br>' + theCoolValue + '<br><br>'
+                }
+              }else if(username == 'Mom'){
+                if(theCoolValue.includes('&meow')){
+                  document.getElementById('input').value = '🐱🐱🐱🐱'
+                }else if(theCoolValue.includes('&snake')){
+                  document.getElementById('input').value = '🐍🐍🐍🐍'
+                }else{
+                document.getElementById('input').value = pfpImage + ' <code style="color: cyan;">[Premium]</code> <b>' + username + ' </b> <br>' + theCoolValue + '<br><br>'
+                }
+              }else if(username == 'Alexy'){
+                document.getElementById('input').value = '<code><b style="color: blue;">[<b>Goofy</b>]</b> ' + username + ' </code> ' + theCoolValue + '<br><br>' 
+              }else if(username == 'kittysnake'){
+                if(theCoolValue.includes('&meow')){
+                  document.getElementById('input').value = '🐱🐱🐱🐱'
+                }else if(theCoolValue.includes('&snake')){
+                  document.getElementById('input').value = '🐍🐍🐍🐍'
+                }else if(theCoolValue.includes('!sysSay')){
+                  document.getElementById('input').value = '<code><b style="color: red;">[<b> ⚠ SYSTEM ALERT ⚠ </b>]  </code> ' + theCoolValue.replace(/!sysSay/, '') + ' <code>[<b> ⚠ SYSTEM ALERT ⚠ </b>]</code><br></b><i style="color: grey; font-size: 10px;">The contents of this message are important. Do not impersonate</i>'
+                
+                }else{
+                document.getElementById('input').value = pfpImage + ' <code style="color: cyan;">[the best person on earth]</code> <b>' + username + ' </b> <br>' + theCoolValue + '<br><br>'
+                }
+              }else{
+                var theCoolValue = document.getElementById('input').value
+                document.getElementById('input').value =  pfpImage + ' <b>' + username + '</b> <br> ' + theCoolValue + '<br><br>'
+              }
+              if(chatOpen == true){
+                
+              }else{
+                notif('New message in chat', 'chat')
+              }
+              if(bannedWord()){
+                if(warning == 0){
+                //swal('URGENT MESSAGE', 'You have a message from the meiOS team. Please check settings > chat', 'info')
+                  warning = 1
+                }else if(warning == 1){
+                  swal('URGENT MESSAGE', 'Theres an official message from the meiOS team that needs your immediate attention. Check your meiOS messages in System Preferences > Chat', 'info')
+                  warning = 2
+                }else if(warning == 2){
+                  swal('URGENT MESSAGE', 'Theres an official message from the meiOS team that needs your immediate attention. Check your meiOS messages in System Preferences > Chat', 'info')
+                  
+                  warning = 3
+                }else if(warning == 3){
+                  swal('URGENT MESSAGE', 'Theres an official message from the meiOS team that needs your immediate attention. Check your meiOS messages in System Preferences > Chat', 'info')
+                  document.getElementById('input').value = document.getElementById('input').value  + '<br>'
+                  mutedAutoMod('Using Banned Words')
+                }
+              }
+             /* if(theCoolValue.includes('⚠ SYSTEM ALERT ⚠')){
+                meiOSmessage()
+              }*/
+              /*if(theCoolValue.includes('.com')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }else if(theCoolValue.includes('.net')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }else if(theCoolValue.includes('.co')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }else if(theCoolValue.includes('.xyz')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }else if(theCoolValue.includes('https://')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }else if(theCoolValue.includes('http://')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }else if(theCoolValue.includes('.jpg')){
+                theCoolValue = '<a href="javascript:alert(\'Links are against our community standards\')">[This message contains a link]</a>'
+              }*/
+              if(theCoolValue.includes('!clear')){
+                if(username == theCoolerValue.replace('!mute ', '')){
+                  mutedAutoMod()
+                }
+              }
+              
+                pubnub.publish({
+                    channel: channel,
+                    message: input.value,
+                    x: (input.value = '')
+                });
+              
+            }
+        });
+    })();
+/*  pubnub.addMessageAction(
+  {
+    channel: 'ch-1'
+    messageTimetoken: '15610547826970040',
+    action: {
+      type: 'deleted',
+      value: '.',
+    },
+  },
+  function(status, response) {
+  }
+);*/
+</script>
+  <script>
+
+
+function checkTime(i) {
+  if (i < 10) {i = "0" + i};  // add zero in front of numbers < 10
+  return i;
+}
+  function startTime() {
+  const today = new Date();
+  let h = today.getHours();
+  let m = today.getMinutes();
+  let s = today.getSeconds();
+  m = checkTime(m);
+  s = checkTime(s);
+  document.getElementById('thetxt2').innerHTML = h + ":" + m + ":" + s;
+  var theTime = h + ":" + m + ":" + s;
+  setTimeout(startTime, 1000);
+}
+function replaceURLs(message) {
+  if(!message) return;
+ 
+  var urlRegex = /(((https?:\/\/)|(www\.))[^\s]+)/g;
+  return message.replace(urlRegex, function (url) {
+    var hyperlink = url;
+    if (!hyperlink.match('^https?:\/\/')) {
+      hyperlink = 'http://' + hyperlink;
+    }
+    return true;
+    //return '<a href="showChrome(' + hyperlink + ')" target="_blank" rel="noopener noreferrer">' + url + '</a>'
+  });
+}
+</script>
+  <body onload="startTime()">
+
+
+
+
+
+
+    <script src="meiOS/java/script.js"></script>
+    
+    <script src="meiOS/java/files.js"></script>
+    <script src="meiOS/java/error.js"></script>
+    <script src="meiOS/assets/background/background.js"></script>
+    <script src="meiOS/java/appManagment.js"></script>
+    <script src="meiOS/java/server/mcode/main.js"></script>
+    <script src="meiOS/java/chat.js"></script>
+    <script src="meiOS/java/pfp.js"></script>
+    <script src="meiOS/java/connect.js"></script>
+    <script src="meiOS/java/pi-integration.js"></script>
+  </div>
+</body>
+
+</html>
