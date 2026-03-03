@@ -23,9 +23,17 @@ fi
 
 echo "Installing runtime packages..."
 apt-get update
-apt-get install -y rsync nodejs npm xserver-xorg x11-xserver-utils openbox
+apt-get install -y rsync xserver-xorg x11-xserver-utils openbox
+if ! command -v node >/dev/null 2>&1; then
+  apt-get install -y nodejs
+fi
 if ! apt-get install -y chromium-browser; then
   apt-get install -y chromium
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js is not available after installation. Install Node.js manually, then re-run this script."
+  exit 1
 fi
 
 echo "Deploying MEI232os files to ${INSTALL_ROOT}..."
